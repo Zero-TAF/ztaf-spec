@@ -1,0 +1,112 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/Zero-TAF/ztaf-spec/schemas/mandate.schema.json",
+  "title": "Zero-TAF Mandate",
+  "description": "Normative machine-readable reference for the mandate artifact (ZT-004). Field semantics are specified in docs/zt-mandate-format-specification-scope.md. The signature envelope (Ed25519 or COSE Sign1) wraps this structure and is not represented here.",
+  "type": "object",
+  "required": [
+    "zt_mandate_version",
+    "mandate_id",
+    "mandate_version",
+    "issuer",
+    "issuer_key_id",
+    "subject",
+    "outcomes",
+    "constraints",
+    "escalation",
+    "validity",
+    "required_grade",
+    "revocation"
+  ],
+  "properties": {
+    "zt_mandate_version": { "const": "0.1.0" },
+    "mandate_id": {
+      "type": "string",
+      "pattern": "^ZT-MND-[0-9A-Za-z_-]+$"
+    },
+    "mandate_version": { "type": "integer", "minimum": 1 },
+    "issuer": {
+      "type": "string",
+      "description": "The issuing principal. Minting is issuer-only (ZT-NM-MAN-7)."
+    },
+    "issuer_key_id": { "type": "string" },
+    "subject": {
+      "type": "string",
+      "description": "Agent or agent-class authorised to hold this mandate."
+    },
+    "parent": {
+      "description": "Chain link to the delegating mandate. Absent only on a chain root (ZT-NM-MAN-2).",
+      "type": "object",
+      "required": ["mandate_id", "mandate_hash"],
+      "properties": {
+        "mandate_id": { "type": "string" },
+        "mandate_hash": { "type": "string" }
+      }
+    },
+    "originator": {
+      "type": "string",
+      "description": "The accountable human or organisational principal at the chain root. Required on roots; SHOULD be present throughout."
+    },
+    "outcomes": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "type": "string" },
+      "description": "Intended-outcome statements in operator terms."
+    },
+    "constraints": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["type"],
+        "properties": {
+          "type": {
+            "type": "string",
+            "description": "A type from the registered constraint vocabulary (mandate format doc section 3). Verifiers MUST reject unrecognised types."
+          },
+          "value": {}
+        }
+      }
+    },
+    "authorization_details": {
+      "type": "array",
+      "description": "RFC 9396 authorization_details objects carrying transaction-scope constraints, when used (ZT-NM-MAN-3)."
+    },
+    "escalation": {
+      "type": "object",
+      "description": "The boundary beyond which the agent must escalate (ZT-018).",
+      "required": ["threshold"],
+      "properties": {
+        "threshold": { "type": "string" },
+        "channel": { "type": "string" }
+      }
+    },
+    "validity": {
+      "type": "object",
+      "required": ["not_before", "not_after"],
+      "properties": {
+        "not_before": { "type": "string", "format": "date-time" },
+        "not_after": { "type": "string", "format": "date-time" }
+      }
+    },
+    "required_grade": {
+      "enum": ["TG-0", "TG-1", "TG-2", "TG-3", "TG-4"],
+      "description": "Minimum Tough Grade the decision classes under this mandate demand (ZT-NM-AUT-3, ZT-NM-ASM-2)."
+    },
+    "revocation": {
+      "type": "object",
+      "required": ["method"],
+      "properties": {
+        "method": { "enum": ["status-list", "registry-query"] },
+        "endpoint": { "type": "string" }
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": { "not": { "required": ["parent"] } },
+      "then": { "required": ["originator"] },
+      "description": "A chain root without a parent MUST name its originator (mandate format doc section 2)."
+    }
+  ]
+}

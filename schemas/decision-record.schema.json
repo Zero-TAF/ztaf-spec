@@ -1,0 +1,91 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/Zero-TAF/ztaf-spec/schemas/decision-record.schema.json",
+  "title": "Zero-TAF Decision Record",
+  "description": "Normative machine-readable reference for the decision record (ZT-014). Field semantics are specified in docs/zt-decision-record-specification-scope.md.",
+  "type": "object",
+  "required": [
+    "zt_record_version",
+    "record_id",
+    "timestamp",
+    "task_identity",
+    "mandate_id",
+    "mandate_hash",
+    "decision_class",
+    "action",
+    "rule_applied",
+    "decision",
+    "required_grade",
+    "evidenced_grade",
+    "record_hash",
+    "previous_record_hash"
+  ],
+  "properties": {
+    "zt_record_version": { "const": "0.1.0" },
+    "record_id": { "type": "string" },
+    "timestamp": { "type": "string", "format": "date-time" },
+    "task_identity": {
+      "type": "string",
+      "description": "The task identity under which the action was proposed (ZT-NM-IDE-1)."
+    },
+    "mandate_id": { "type": "string" },
+    "mandate_hash": {
+      "type": "string",
+      "description": "Canonical hash of the verified mandate instance authorising this decision (ZT-NM-MAN-8, ZT-SEC-8)."
+    },
+    "decision_class": { "type": "string" },
+    "action": {
+      "type": "object",
+      "description": "The proposed action as evaluated by the decision point.",
+      "required": ["tool", "operation", "parameters_hash"],
+      "properties": {
+        "tool": { "type": "string" },
+        "operation": { "type": "string" },
+        "parameters_hash": {
+          "type": "string",
+          "description": "Hash of the action parameters; payloads stay out of the record while remaining provable."
+        }
+      }
+    },
+    "rule_applied": {
+      "type": "string",
+      "description": "Identifier of the policy rule that decided (ZT-NM-ENF-7)."
+    },
+    "decision": { "enum": ["permit", "deny", "escalate", "approve"] },
+    "approver": {
+      "type": "string",
+      "description": "Required when decision is approve (ZT-NM-OVR-4)."
+    },
+    "required_grade": { "enum": ["TG-0", "TG-1", "TG-2", "TG-3", "TG-4"] },
+    "evidenced_grade": { "enum": ["TG-0", "TG-1", "TG-2", "TG-3", "TG-4"] },
+    "evidence_bundle_hash": {
+      "type": "string",
+      "description": "Hash of the escalation evidence bundle when decision is escalate (ZT-NM-OVR-1)."
+    },
+    "record_hash": { "type": "string" },
+    "previous_record_hash": {
+      "type": "string",
+      "description": "Hash-chain link to the prior record in the store (ZT-NM-EVD-2)."
+    },
+    "transparency": {
+      "type": "object",
+      "description": "Anchoring receipt from an independent transparency service; mandatory at TG-3+ (ZT-NM-EVD-3).",
+      "properties": {
+        "statement_ref": { "type": "string" },
+        "receipt": {}
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": { "properties": { "decision": { "const": "approve" } } },
+      "then": { "required": ["approver"] },
+      "description": "An approval record MUST carry the approver identity (ZT-NM-OVR-4)."
+    },
+    {
+      "if": { "properties": { "decision": { "const": "escalate" } } },
+      "then": { "required": ["evidence_bundle_hash"] },
+      "description": "An escalation record MUST reference its evidence bundle (ZT-NM-OVR-1)."
+    }
+  ]
+}
