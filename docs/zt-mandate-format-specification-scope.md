@@ -47,6 +47,20 @@ Constraint objects are `{type, value}`. The registered types:
 
 New types are added by change request. A verifier MUST reject a mandate whose constraint types it does not recognise (fail closed, ENF-3).
 
+### 3a. Constraint comparison rules (registered, v0.1)
+
+MAN-4 requires every child constraint to be implied by the parent's. The registered meaning of "implied" (⊑: child is at least as strict as parent):
+
+| Type | Value shape | C ⊑ P holds when | Parent lacks the type |
+|---|---|---|---|
+| `outcome-scope`, `resource-scope`, `data-class`, `egress-destination` | array of strings | set(C) ⊆ set(P) | permitted refinement — child MAY add it |
+| `budget` | `{unit, amount}` | same `unit` and C.amount ≤ P.amount | permitted refinement |
+| `rate-cap` | `{window, max_actions}` | same `window` and C.max_actions ≤ P.max_actions; child MAY add new windows | permitted refinement |
+| `temporal-window` | `{not_before?, not_after?}` | C.not_before ≥ P.not_before (both present) and C.not_after ≤ P.not_after (both present) | permitted refinement |
+| `parameter-bound` | `{field, op, bound}`; ops: `max` (numeric, ≤), `min` (numeric, ≥), `set` (array, subset) | same `field` and same `op`, and the bound comparison holds; child MAY add new field/op pairs | — |
+
+Violation rules: a constraint **type present in the parent but absent from the child** is an attenuation violation on that axis; a same-type comparison that fails is an attenuation violation. Grades order TG-0 < TG-1 < TG-2 < TG-3 < TG-4; the child's `required_grade` MUST be ≥ the parent's (MAN-4). Validity containment: child's `not_before` ≥ parent's, child's `not_after` ≤ parent's.
+
 ## 4. Chain verification algorithm
 
 Given a mandate chain M₁ (root) → … → Mₙ (held by the acting agent), the verifier:
