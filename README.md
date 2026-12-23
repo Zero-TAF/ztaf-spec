@@ -37,4 +37,4 @@ Clauses use MUST, MUST NOT, SHOULD, MAY in the sense of RFC 2119. Identifier sch
 
 ## Status
 
-Version 0.1.0 — first normative release, landed by CR-ZTAF-002. CR-ZTAF-012 extends the specification with vulnerability-assessment semantics and AVA evidence binding. CR-ZTAF-021 adds optional historical issuer-trust binding for signed AVA provenance. Neither change implements or alters OWASP AIVSS scoring.
+Version 0.1.0 — first normative release, landed by CR-ZTAF-002. CR-ZTAF-012 extends the specification with vulnerability-assessment semantics and AVA evidence binding. CR-ZTAF-021 adds optional historical issuer-trust binding for signed AVA provenance. CR-ZTAF-023 specifies separate immutable retention of signed attestation envelopes and independent historical-signature verification. These changes do not implement or alter OWASP AIVSS scoring.
