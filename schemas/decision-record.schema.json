@@ -169,6 +169,109 @@
         },
         "receipt": {}
       }
+    },
+    "ava_provenance": {
+      "type": "array",
+      "description": "Successful signed AVA assessor-provenance verification references (ZT-NM-EVD-9).",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "ava_id",
+          "ava_hash",
+          "attestation_hash",
+          "provenance_status",
+          "snapshot_binding",
+          "signature_verification",
+          "issuer_trust",
+          "scope_authorisation",
+          "issuer_id",
+          "key_id",
+          "assessment_scope",
+          "trust_basis"
+        ],
+        "properties": {
+          "ava_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "ava_hash": {
+            "type": "string",
+            "pattern": "^zt-sha256:[0-9a-f]{64}$"
+          },
+          "attestation_hash": {
+            "type": "string",
+            "pattern": "^zt-sha256:[0-9a-f]{64}$"
+          },
+          "provenance_status": {
+            "const": "verified"
+          },
+          "snapshot_binding": {
+            "const": "verified"
+          },
+          "signature_verification": {
+            "const": "verified"
+          },
+          "issuer_trust": {
+            "const": "trusted"
+          },
+          "scope_authorisation": {
+            "const": "authorised"
+          },
+          "issuer_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "key_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "assessment_scope": {
+            "type": "string",
+            "minLength": 1
+          },
+          "trust_basis": {
+            "type": "string",
+            "minLength": 1
+          },
+          "historical_verification_status": {
+            "const": "verified_under_recorded_trust"
+          },
+          "trust_configuration_hash": {
+            "type": "string",
+            "pattern": "^zt-sha256:[0-9a-f]{64}$"
+          },
+          "trust_snapshot_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "trust_ledger_entry_hash": {
+            "type": "string",
+            "pattern": "^zt-sha256:[0-9a-f]{64}$"
+          },
+          "trust_snapshot_observed_at": {
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        "allOf": [
+          {
+            "if": {
+              "required": [
+                "historical_verification_status"
+              ]
+            },
+            "then": {
+              "required": [
+                "trust_configuration_hash",
+                "trust_snapshot_id",
+                "trust_ledger_entry_hash",
+                "trust_snapshot_observed_at"
+              ]
+            }
+          }
+        ]
+      }
     }
   },
   "allOf": [
