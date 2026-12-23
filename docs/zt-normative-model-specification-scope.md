@@ -65,6 +65,7 @@ Carries components C4 (decision point outside the model) and C5 (per-action enfo
 | ZT-NM-ENF-6 | Decision-point policy and configuration are operator-controlled. The agent MUST NOT have write access to decision-point policy, configuration, or grade registers. |
 | ZT-NM-ENF-7 | The decision point SHALL record every evaluation — permit, deny, and escalate — to the evidence plane, including the rule applied. |
 | ZT-NM-ENF-8 | **Shadow mode.** A deployment MAY run observe-only. A shadow-mode deployment MUST be marked as such in its grade register (ASM-2), and MUST NOT be reported as enforced. Shadow mode cannot satisfy a grade above TG-1. |
+| ZT-NM-ENF-9 | Where operator policy requires vulnerability-assessment evidence for an action, the decision point MUST resolve the AVA against the exact affected component identity and version and evaluate its assessment state, currency, provenance and required mitigation verification. Missing, unresolvable, stale, superseded, withdrawn, incomplete, provisional or misbound evidence MUST produce the configured fail-closed disposition; it MUST NOT be interpreted as low exposure. The decision record MUST bind every AVA materially consulted by reference and content hash (EVD-8). |
 
 ## CON — Containment
 
@@ -105,6 +106,7 @@ Carries component C9 (independent append-only evidence). Concepts: ZT-014 decisi
 | ZT-NM-EVD-5 | Retention and erasure are profile concerns: a deployment profile MAY define erasure handling (for example, cryptographic abstraction of personal data in records), but MUST NOT weaken append-only integrity (EVD-2) or independent verifiability (EVD-3) for the record set as a whole. |
 | ZT-NM-EVD-6 | Evidence emission is part of the enforcement loop: an evidence-write failure MUST fail the action closed (ENF-3). An action that cannot be evidenced does not execute. |
 | ZT-NM-EVD-7 | Decision records SHOULD use W3C PROV-compatible relations (activity, agent, derivation) so that decision provenance interoperates with existing provenance tooling. |
+| ZT-NM-EVD-8 | When one or more AVAs materially inform an action evaluation, its decision record MUST bind each AVA by stable identifier and canonical artifact hash and record the affected component references, assessment state, and currency status considered at decision time. The full AVA payload MUST remain a separately retained evidence artifact; later supersession or withdrawal MUST NOT rewrite the historical decision record. |
 
 ## ASM — Assurance
 
@@ -131,11 +133,11 @@ Carries component C8 (behavioural verification) and the grade machinery (ZT-017)
 | C2 delegation chain with signed mandate | MAN-1..8, AUT-1, AUT-4 |
 | C3 zero standing privilege | IDE-3, IDE-4, ENF-5 |
 | C4 decision point outside the model | ENF-1, ENF-4, ENF-6, CON-3, SEC-1 |
-| C5 per-action enforcement | ENF-2, ENF-3, ENF-7 |
+| C5 per-action enforcement | ENF-2, ENF-3, ENF-7, ENF-9 |
 | C6 capability containment | CON-1..6 |
 | C7 oversight with usable evidence | OVR-1..6 |
 | C8 behavioural verification | ASM-4, OVR-6 |
-| C9 independent append-only evidence | EVD-1..7 |
-| The binding (authority + evidence + grade at runtime) | ASM-1, ASM-2, SEC-13, AUT-3, EVD-2 |
+| C9 independent append-only evidence | EVD-1..8 |
+| The binding (authority + evidence + grade at runtime) | ASM-1, ASM-2, SEC-13, AUT-3, EVD-2, EVD-8 |
 
 No clause set shorter than this carries all nine components and the binding; that is the verified gap the framework exists to close (ztaf-landscape, coverage matrix).
