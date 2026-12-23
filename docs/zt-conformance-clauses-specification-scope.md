@@ -50,3 +50,4 @@
 | ID | Clause | Cites |
 |---|---|---|
 | ZT-CC-14 | Every failure mode enumerated in ENF-3 demonstrably denies, including the evidence-write failure. | ENF-3, EVD-6, SEC-5 |
+| ZT-CC-15 | For every historical signed AVA provenance reference, the complete attestation envelope resolves by exact hash from an integrity-verified artifact registry and its signature independently verifies against the exact AVA snapshot and historical issuer-trust snapshot. Missing, altered, substituted, or ambiguous artifacts fail conformance. | EVD-8, EVD-9, EVD-10, SEC-8 |
