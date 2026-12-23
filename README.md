@@ -1,6 +1,6 @@
 # ztaf-spec
 
-The normative specification of the Zero-Trust Agent Framework: the eight trust dimensions and their clauses (`ZT-NM`), the trust clauses (`ZT-SEC`), the conformance clauses (`ZT-CC`), the mandate-chain format with its schema, the decision-record schema, the Agentic Vulnerability Assessment (AVA) schema, and the Tough Grades semantics.
+The normative specification of the Zero-Trust Agent Framework: the eight trust dimensions and their clauses (`ZT-NM`), the trust clauses (`ZT-SEC`), the conformance clauses (`ZT-CC`), the mandate-chain format with its schema, the decision-record schema, the Agentic Vulnerability Assessment (AVA) schema, historical issuer-trust binding for AVA provenance, and the Tough Grades semantics.
 
 | Field | Value |
 |---|---|
@@ -17,7 +17,7 @@ The normative specification of the Zero-Trust Agent Framework: the eight trust d
 - `docs/zt-normative-trust-clauses-specification-scope.md` — `ZT-SEC-n` hard rules for conforming deployments.
 - `docs/zt-conformance-clauses-specification-scope.md` — `ZT-CC-n` conformance clauses and profile checks.
 - `docs/zt-mandate-format-specification-scope.md` — mandate fields, constraints, chain linkage, verification, and revocation.
-- `docs/zt-decision-record-specification-scope.md` — decision-record fields, hash chain, AVA references, and transparency anchoring.
+- `docs/zt-decision-record-specification-scope.md` — decision-record fields, hash chain, AVA and provenance references, historical issuer-trust binding, and transparency anchoring.
 - `docs/zt-agentic-vulnerability-assessment-specification-scope.md` — AVA content, provenance, method preservation, lifecycle, currency, mitigation verification, and decision binding.
 - `docs/zt-tough-grades-specification-scope.md` — TG-0..TG-4 evidence requirements, grade sufficiency, and demotion.
 - `schemas/mandate.schema.json`, `schemas/decision-record.schema.json`, `schemas/agentic-vulnerability-assessment.schema.json` — normative machine-readable references (JSON Schema draft 2020-12).
@@ -36,4 +36,4 @@ Clauses use MUST, MUST NOT, SHOULD, MAY in the sense of RFC 2119. Identifier sch
 
 ## Status
 
-Version 0.1.0 — first normative release, landed by CR-ZTAF-002. CR-ZTAF-012 extends the specification with vulnerability-assessment semantics and AVA evidence binding; this extension does not implement or alter OWASP AIVSS scoring.
+Version 0.1.0 — first normative release, landed by CR-ZTAF-002. CR-ZTAF-012 extends the specification with vulnerability-assessment semantics and AVA evidence binding. CR-ZTAF-021 adds optional historical issuer-trust binding for signed AVA provenance. Neither change implements or alters OWASP AIVSS scoring.
