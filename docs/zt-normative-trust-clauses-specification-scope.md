@@ -20,7 +20,7 @@
 | ZT-SEC-14 | Evidence is independently verifiable: records are checkable without trusting the operator; grades TG-3 and above anchor records to an independent transparency service. | C9 | EVD-3, ASM-8 |
 | ZT-SEC-15 | The governed runtime is itself governed: a decision point without a specified operator, a change mandate for its own policy, and an audited configuration is a runtime, not a governed decision point. | The architecture | ENF-6; architecture clauses (ztaf-architecture, ZT-ARC-5) |
 | ZT-SEC-16 | Decisions are deterministic: identical inputs yield identical decisions, and model-generated content never enters policy evaluation as authority. | C4, C5 | ENF-1, ENF-4 |
-| ZT-SEC-17 | Vulnerability-assessment evidence is a bounded input, not authority. Where policy requires an AVA, it MUST be applicable to the exact affected component/version, its provenance and currency MUST be validated, and unknown, provisional, incomplete, stale, withdrawn, superseded or misbound evidence MUST NOT be treated as low exposure. Every materially consulted AVA MUST be bound into the decision record by identifier and content hash. | C5, C9 | ENF-9, EVD-8 |
+| ZT-SEC-17 | Vulnerability-assessment evidence is a bounded input, not authority. Where policy requires an AVA, it MUST be applicable to the exact affected component/version, its provenance and currency MUST be validated, and unknown, provisional, incomplete, stale, withdrawn, superseded or misbound evidence MUST NOT be treated as low exposure. Every materially consulted AVA MUST be bound into the decision record by identifier and content hash. Where policy additionally requires historical issuer-trust binding, the exact trust snapshot used for provenance verification MUST remain independently verifiable and bound to the decision record; later revocation MUST NOT rewrite historical identity and MUST govern subsequent admission. | C5, C9 | ENF-9, EVD-8, EVD-9 |
 
 ## Reading the clauses
 
@@ -28,6 +28,6 @@
 - ZT-SEC-8 through ZT-SEC-11 govern **the boundary**: what crosses it, what cannot, and what survives compromise.
 - ZT-SEC-12 through ZT-SEC-14 govern **proof**: behaviour, grade sufficiency, and independent evidence.
 - ZT-SEC-15 and ZT-SEC-16 govern **the framework itself**: the enforcer is not exempt from governance, and the enforcement is not stochastic.
-- ZT-SEC-17 governs **vulnerability assurance integration**: external assessment informs policy without becoming authority or replacing Zero-TAF enforcement.
+- ZT-SEC-17 governs **vulnerability assurance integration**: external assessment informs policy without becoming authority or replacing Zero-TAF enforcement; historical issuer-trust references remain independently verifiable without confusing past verification with current trust.
 
 A deployment's grade is bounded by the highest-numbered clause it cannot satisfy. The grade-to-clause requirements are stated in the [Tough Grades document](zt-tough-grades-specification-scope.md).
