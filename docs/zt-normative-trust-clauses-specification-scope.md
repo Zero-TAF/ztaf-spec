@@ -8,7 +8,7 @@
 | ZT-SEC-2 | No self-authorisation. The agent MUST NOT be able to mint its own identity, grant or extend its own mandate, alter its authority or required grade, or approve its own escalation. | C1, C2 | IDE-6, MAN-7, AUT-4 |
 | ZT-SEC-3 | No standing authority. Credentials are issued after authorisation, scoped to one action class, single-use or short-lived, and never persisted in the agent runtime. | C3 | IDE-4, ENF-5 |
 | ZT-SEC-4 | Every action is authorised against a verified mandate chain before execution. | C2, C5 | MAN-1, MAN-5, ENF-2 |
-| ZT-SEC-5 | Enforcement fails closed — on missing or invalid authority, on verification failure, on policy error, on grade-sufficiency failure, and on evidence-write failure. | C5 | ENF-3, EVD-6 |
+| ZT-SEC-5 | Enforcement fails closed — on missing or invalid authority, on verification failure, on policy error, on grade-sufficiency failure, and on evidence-write failure. | C5 | ENF-3, EVD-6, ENF-9 |
 | ZT-SEC-6 | Attenuation is strict: a delegate's authority is strictly within its delegator's, verifiable offline, and non-extendable by the delegate. | C2 | MAN-4, MAN-7 |
 | ZT-SEC-7 | Revocation propagates down-chain and takes effect at the decision point before the next action executes. | C2 | MAN-6, ENF-2 |
 | ZT-SEC-8 | Decision records are append-only, hash-chained, tamper-evident, and bound to the mandate hash that authorised the decision. | C9 | EVD-1, EVD-2, MAN-8 |
@@ -20,6 +20,7 @@
 | ZT-SEC-14 | Evidence is independently verifiable: records are checkable without trusting the operator; grades TG-3 and above anchor records to an independent transparency service. | C9 | EVD-3, ASM-8 |
 | ZT-SEC-15 | The governed runtime is itself governed: a decision point without a specified operator, a change mandate for its own policy, and an audited configuration is a runtime, not a governed decision point. | The architecture | ENF-6; architecture clauses (ztaf-architecture, ZT-ARC-5) |
 | ZT-SEC-16 | Decisions are deterministic: identical inputs yield identical decisions, and model-generated content never enters policy evaluation as authority. | C4, C5 | ENF-1, ENF-4 |
+| ZT-SEC-17 | Vulnerability-assessment evidence is a bounded input, not authority. Where policy requires an AVA, it MUST be applicable to the exact affected component/version, its provenance and currency MUST be validated, and unknown, provisional, incomplete, stale, withdrawn, superseded or misbound evidence MUST NOT be treated as low exposure. Every materially consulted AVA MUST be bound into the decision record by identifier and content hash. | C5, C9 | ENF-9, EVD-8 |
 
 ## Reading the clauses
 
@@ -27,5 +28,6 @@
 - ZT-SEC-8 through ZT-SEC-11 govern **the boundary**: what crosses it, what cannot, and what survives compromise.
 - ZT-SEC-12 through ZT-SEC-14 govern **proof**: behaviour, grade sufficiency, and independent evidence.
 - ZT-SEC-15 and ZT-SEC-16 govern **the framework itself**: the enforcer is not exempt from governance, and the enforcement is not stochastic.
+- ZT-SEC-17 governs **vulnerability assurance integration**: external assessment informs policy without becoming authority or replacing Zero-TAF enforcement.
 
 A deployment's grade is bounded by the highest-numbered clause it cannot satisfy. The grade-to-clause requirements are stated in the [Tough Grades document](zt-tough-grades-specification-scope.md).
