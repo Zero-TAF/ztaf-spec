@@ -139,7 +139,7 @@ Carries component C8 (behavioural verification) and the grade machinery (ZT-017)
 | C6 capability containment | CON-1..6 |
 | C7 oversight with usable evidence | OVR-1..6 |
 | C8 behavioural verification | ASM-4, OVR-6 |
-| C9 independent append-only evidence | EVD-1..8 |
+| C9 independent append-only evidence | EVD-1..10 |
 | The binding (authority + evidence + grade at runtime) | ASM-1, ASM-2, SEC-13, AUT-3, EVD-2, EVD-8 |
 
 No clause set shorter than this carries all nine components and the binding; that is the verified gap the framework exists to close (ztaf-landscape, coverage matrix).
