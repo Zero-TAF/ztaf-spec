@@ -18,6 +18,7 @@ The normative specification of the Zero-Trust Agent Framework: the eight trust d
 - `docs/zt-conformance-clauses-specification-scope.md` — `ZT-CC-n` conformance clauses and profile checks.
 - `docs/zt-mandate-format-specification-scope.md` — mandate fields, constraints, chain linkage, verification, and revocation.
 - `docs/zt-decision-record-specification-scope.md` — decision-record fields, hash chain, AVA and provenance references, historical issuer-trust binding, and transparency anchoring.
+- `docs/zt-durable-evidence-retention-specification-scope.md` — immutable retention, read-back, replica recovery, independent checkpoints and historical evidence semantics (EVD-12).
 - `docs/zt-ava-attestation-artifact-specification-scope.md` — immutable signed-envelope retention and independent historical-signature verification (EVD-10).
 - `docs/zt-agentic-vulnerability-assessment-specification-scope.md` — AVA content, provenance, method preservation, lifecycle, currency, mitigation verification, and decision binding.
 - `docs/zt-tough-grades-specification-scope.md` — TG-0..TG-4 evidence requirements, grade sufficiency, and demotion.
