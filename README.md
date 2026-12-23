@@ -18,6 +18,7 @@ The normative specification of the Zero-Trust Agent Framework: the eight trust d
 - `docs/zt-conformance-clauses-specification-scope.md` — `ZT-CC-n` conformance clauses and profile checks.
 - `docs/zt-mandate-format-specification-scope.md` — mandate fields, constraints, chain linkage, verification, and revocation.
 - `docs/zt-decision-record-specification-scope.md` — decision-record fields, hash chain, AVA and provenance references, historical issuer-trust binding, and transparency anchoring.
+- `docs/zt-ava-attestation-artifact-specification-scope.md` — immutable signed-envelope retention and independent historical-signature verification (EVD-10).
 - `docs/zt-agentic-vulnerability-assessment-specification-scope.md` — AVA content, provenance, method preservation, lifecycle, currency, mitigation verification, and decision binding.
 - `docs/zt-tough-grades-specification-scope.md` — TG-0..TG-4 evidence requirements, grade sufficiency, and demotion.
 - `schemas/mandate.schema.json`, `schemas/decision-record.schema.json`, `schemas/agentic-vulnerability-assessment.schema.json` — normative machine-readable references (JSON Schema draft 2020-12).
@@ -36,4 +37,4 @@ Clauses use MUST, MUST NOT, SHOULD, MAY in the sense of RFC 2119. Identifier sch
 
 ## Status
 
-Version 0.1.0 — first normative release, landed by CR-ZTAF-002. CR-ZTAF-012 extends the specification with vulnerability-assessment semantics and AVA evidence binding. CR-ZTAF-021 adds optional historical issuer-trust binding for signed AVA provenance. Neither change implements or alters OWASP AIVSS scoring.
+Version 0.1.0 — first normative release, landed by CR-ZTAF-002. CR-ZTAF-012 extends the specification with vulnerability-assessment semantics and AVA evidence binding. CR-ZTAF-021 adds optional historical issuer-trust binding for signed AVA provenance. CR-ZTAF-023 specifies separate immutable retention of signed attestation envelopes and independent historical-signature verification. These changes do not implement or alter OWASP AIVSS scoring.
