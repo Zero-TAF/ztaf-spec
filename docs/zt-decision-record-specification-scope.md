@@ -19,6 +19,7 @@
 | `required_grade`, `evidenced_grade` | ✔ | The class's minimum grade and the grade the deployment evidenced at decision time — the grade-sufficiency check made durable (ASM-2, SEC-13). |
 | `evidence_bundle_hash` | — | Hash of the escalation evidence bundle when `decision` is `escalate` (OVR-1). |
 | `vulnerability_assessments` | — | AVA references consulted by this evaluation. Required whenever one or more AVAs materially inform the decision (EVD-8, ENF-9). Each entry binds the AVA identifier and hash to the component references, assessment state and currency status considered at decision time. The full AVA is not embedded. |
+| `ava_provenance` | — | Successful signed assessor-provenance verification references. Each entry binds the AVA ID/hash to the attestation-envelope hash, issuer/key identity, signature/trust/scope verification outcomes and assessment scope. Where historical trust binding is required, it additionally carries the trust-configuration fingerprint, snapshot ID, trust-ledger entry hash, observation assertion and `verified_under_recorded_trust` status (EVD-9). The signed envelope and trust-ledger export remain separately retained. |
 | `record_hash` | ✔ | Canonical hash of this record. |
 | `previous_record_hash` | ✔ | Hash-chain link to the prior record in the store (EVD-2). |
 | `transparency` | — | Anchoring receipt when registered with an independent transparency service (EVD-3; mandatory at TG-3+). |
@@ -33,10 +34,16 @@ When an AVA materially informs an evaluation, the record MUST include its `ava_i
 
 The record binds the AVA by content hash, not by copying its full payload. The referenced AVA remains independently retained and verifiable in the evidence plane. Later supersession, withdrawal or reassessment MUST NOT alter the record's historical meaning.
 
-## 4. Provenance alignment (informative)
+## 4. Historical issuer-trust binding
+
+Where operator policy requires historical trust binding, a successful AVA provenance reference MUST identify the exact trust configuration used at admission. The record carries the canonical trust-configuration fingerprint, stable snapshot ID, hash of the containing ledger entry, and the ledger's observation assertion. The referenced snapshot MUST be resolvable in an independently supplied, integrity-verified trust-ledger export. The observation assertion is not a trusted timestamp unless independently timestamped.
+
+A later key revocation or trust-store change MUST NOT rewrite the historical decision record or break its rooted identity. Current trust governs subsequent runtime admission; historical audit verifies the trust snapshot recorded at the earlier decision. Historical verification is not a declaration that the key remains trusted now. The record stores the attestation-envelope hash and verification outcomes; the signed envelope remains a separately retained evidence artifact if signature re-verification is required.
+
+## 5. Provenance alignment (informative)
 
 Records SHOULD map to W3C PROV relations (EVD-7): the decision is an Activity; the agent, the approver, and the issuer are Agents; the mandate is an Entity with `wasAttributedTo` the issuer; `actedOnBehalfOf` expresses the delegation the mandate chain encodes. AVA references MAY be represented as Entities used by the decision Activity. This keeps decision provenance interoperable with existing provenance tooling without weakening the record's own integrity model.
 
-## 5. Transparency anchoring (TG-3+)
+## 6. Transparency anchoring (TG-3+)
 
 For grades TG-3 and above, records (or their Merkle roots, batched) are registered as Signed Statements with an independent transparency service in the style of the IETF SCITT architecture (RFC 9943): the service returns verifiable transparency receipts, carried in `transparency`. Receipts make the record set checkable by parties who do not trust the operator (EVD-3, SEC-14). Anchoring below TG-3 is optional. Loss of the anchor drops the affected classes to TG-2 by operation of the grade-sufficiency rule (grades document §3).
